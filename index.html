@@ -9,11 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
+      *, *::before, *::after { box-sizing: border-box; }
 
       :root {
         --bg: #f4f6f9;
@@ -25,458 +21,217 @@
         --primary: #0d6efd;
         --primary-dark: #0b5ed7;
         --primary-soft: #e7f0ff;
-        --low: #16a34a;
-        --low-bg: #ecfdf5;
-        --low-border: #a7f3d0;
-        --moderate: #d97706;
-        --moderate-bg: #fffbeb;
-        --moderate-border: #fcd34d;
-        --high: #dc2626;
-        --high-bg: #fef2f2;
-        --high-border: #fecaca;
-        --shadow: 0 1px 2px rgba(15, 23, 42, 0.04),
-                  0 1px 3px rgba(15, 23, 42, 0.06);
+        --low: #16a34a;    --low-bg: #ecfdf5;    --low-border: #a7f3d0;
+        --moderate: #d97706; --moderate-bg: #fffbeb; --moderate-border: #fcd34d;
+        --high: #dc2626;   --high-bg: #fef2f2;   --high-border: #fecaca;
+        --bronj-iv: #7c3aed; --bronj-iv-bg: #f5f3ff; --bronj-iv-border: #ddd6fe;
+        --bronj-oral: #ea580c; --bronj-oral-bg: #fff7ed; --bronj-oral-border: #fed7aa;
+        --shadow: 0 1px 2px rgba(15,23,42,.04), 0 1px 3px rgba(15,23,42,.06);
       }
 
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-      }
+      html, body { margin: 0; padding: 0; }
 
       body {
-        font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont,
-          'Segoe UI', sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        font-size: 14px;
-        line-height: 1.5;
-        -webkit-font-smoothing: antialiased;
+        font-family: 'Inter','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+        background: var(--bg); color: var(--text);
+        font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased;
       }
 
-      .app {
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 32px 24px 64px;
-      }
+      .app { max-width: 1120px; margin: 0 auto; padding: 32px 24px 64px; }
 
       header.app-header {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 24px;
+        display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
       }
-
       .logo {
-        width: 36px;
-        height: 36px;
-        border-radius: 8px;
-        background: var(--primary);
-        color: #fff;
-        display: grid;
-        place-items: center;
-        font-weight: 700;
-        font-size: 16px;
-        letter-spacing: 0.5px;
+        width: 36px; height: 36px; border-radius: 8px;
+        background: var(--primary); color: #fff;
+        display: grid; place-items: center;
+        font-weight: 700; font-size: 16px; flex-shrink: 0;
       }
-
-      .header-text {
-        flex: 1;
-      }
-
-      h1 {
-        font-size: 20px;
-        font-weight: 600;
-        margin: 0;
-        letter-spacing: -0.01em;
-      }
-
-      .subtitle {
-        font-size: 13px;
-        color: var(--text-muted);
-        margin: 2px 0 0;
-      }
+      .header-text { flex: 1; }
+      h1 { font-size: 20px; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+      .subtitle { font-size: 13px; color: var(--text-muted); margin: 2px 0 0; }
 
       .lang-switch {
-        display: inline-flex;
-        background: #fff;
-        border: 1px solid var(--border-strong);
-        border-radius: 6px;
-        padding: 2px;
-        gap: 2px;
+        display: inline-flex; background: #fff;
+        border: 1px solid var(--border-strong); border-radius: 6px; padding: 2px; gap: 2px;
       }
-
       .lang-switch button {
-        appearance: none;
-        border: none;
-        background: transparent;
-        font-family: inherit;
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--text-muted);
-        padding: 5px 10px;
-        border-radius: 4px;
-        cursor: pointer;
-        transition: background 0.12s, color 0.12s;
+        appearance: none; border: none; background: transparent;
+        font-family: inherit; font-size: 12px; font-weight: 600;
+        color: var(--text-muted); padding: 5px 10px; border-radius: 4px;
+        cursor: pointer; transition: background .12s, color .12s;
       }
+      .lang-switch button.active { background: var(--primary); color: #fff; }
 
-      .lang-switch button.active {
-        background: var(--primary);
-        color: #fff;
-      }
 
       .layout {
         display: grid;
-        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-        gap: 20px;
-        align-items: start;
+        grid-template-columns: minmax(0,1.45fr) minmax(0,1fr);
+        gap: 20px; align-items: start;
       }
-
-      @media (max-width: 900px) {
-        .layout {
-          grid-template-columns: 1fr;
-        }
-      }
+      @media (max-width: 920px) { .layout { grid-template-columns: 1fr; } }
 
       .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 20px;
-        box-shadow: var(--shadow);
-        margin-bottom: 16px;
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 10px; padding: 20px;
+        box-shadow: var(--shadow); margin-bottom: 16px;
       }
-
       .card h2 {
-        font-size: 13px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--text-muted);
-        margin: 0 0 14px;
+        font-size: 13px; font-weight: 600; text-transform: uppercase;
+        letter-spacing: .06em; color: var(--text-muted); margin: 0 0 14px;
       }
 
-      .grid-2 {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
+      .grid-4 { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+      @media (max-width: 600px) { .grid-4 { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 
-      .grid-4 {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-      }
+      .field { display: flex; flex-direction: column; gap: 6px; }
+      label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
 
-      @media (max-width: 600px) {
-        .grid-4 {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
+      input[type="number"], select, textarea {
+        width: 100%; padding: 8px 10px; font-size: 14px;
+        font-family: inherit; color: var(--text); background: #fff;
+        border: 1px solid var(--border-strong); border-radius: 6px;
+        outline: none; transition: border-color .15s, box-shadow .15s;
       }
-
-      .field {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-      }
-
-      label {
-        font-size: 12px;
-        font-weight: 500;
-        color: var(--text-muted);
-      }
-
-      input[type="number"],
-      input[type="text"],
-      select,
-      textarea {
-        width: 100%;
-        padding: 8px 10px;
-        font-size: 14px;
-        font-family: inherit;
-        color: var(--text);
-        background: #fff;
-        border: 1px solid var(--border-strong);
-        border-radius: 6px;
-        outline: none;
-        transition: border-color 0.15s, box-shadow 0.15s;
-      }
-
-      input:focus,
-      select:focus,
-      textarea:focus {
+      input:focus, select:focus, textarea:focus {
         border-color: var(--primary);
-        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+        box-shadow: 0 0 0 3px rgba(13,110,253,.15);
       }
-
-      textarea {
-        min-height: 70px;
-        resize: vertical;
-      }
+      textarea { min-height: 70px; resize: vertical; }
 
       .checkbox-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
+        display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px;
       }
-
-      @media (max-width: 600px) {
-        .checkbox-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
+      @media (max-width: 600px) { .checkbox-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 
       .checkbox {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 10px;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        background: #fff;
-        cursor: pointer;
-        font-size: 13px;
-        user-select: none;
-        transition: background 0.12s, border-color 0.12s;
+        display: flex; align-items: center; gap: 8px;
+        padding: 8px 10px; border: 1px solid var(--border);
+        border-radius: 6px; background: #fff; cursor: pointer;
+        font-size: 13px; user-select: none;
+        transition: background .12s, border-color .12s;
       }
+      .checkbox:hover { background: #f8fafc; }
+      .checkbox input { margin: 0; accent-color: var(--primary); }
+      .checkbox.checked { background: var(--primary-soft); border-color: var(--primary); }
 
-      .checkbox:hover {
-        background: #f8fafc;
-      }
-
-      .checkbox input {
-        margin: 0;
-        accent-color: var(--primary);
-      }
-
-      .checkbox.checked {
-        background: var(--primary-soft);
-        border-color: var(--primary);
-      }
-
-      .chip-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-top: 8px;
-      }
-
+      .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
       .chip {
-        padding: 5px 10px;
-        font-size: 12px;
-        font-weight: 500;
-        background: #f1f5f9;
-        border: 1px solid var(--border-strong);
-        border-radius: 999px;
-        cursor: pointer;
-        color: var(--text);
-        transition: background 0.12s, border-color 0.12s;
+        padding: 5px 10px; font-size: 12px; font-weight: 500;
+        background: #f1f5f9; border: 1px solid var(--border-strong);
+        border-radius: 999px; cursor: pointer; color: var(--text);
+        transition: background .12s, border-color .12s, color .12s;
+      }
+      .chip:hover { background: #e2e8f0; }
+      .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+      .chip.active.chip-bronj-iv { background: var(--bronj-iv); border-color: var(--bronj-iv); }
+      .chip.active.chip-bronj-oral { background: var(--bronj-oral); border-color: var(--bronj-oral); }
+
+      .chip-group-label {
+        width: 100%; font-size: 11px; font-weight: 600;
+        text-transform: uppercase; letter-spacing: .05em;
+        color: var(--text-muted); margin: 8px 0 2px;
       }
 
-      .chip:hover {
-        background: #e2e8f0;
-      }
-
-      .chip.active {
-        background: var(--primary);
-        color: #fff;
-        border-color: var(--primary);
-      }
-
-      .actions {
-        display: flex;
-        gap: 8px;
-        margin-top: 4px;
-      }
-
+      .actions { display: flex; gap: 8px; margin-top: 4px; }
       .btn {
-        padding: 9px 16px;
-        font-size: 13px;
-        font-weight: 600;
-        border-radius: 6px;
-        border: 1px solid transparent;
-        cursor: pointer;
-        font-family: inherit;
-        transition: background 0.12s, border-color 0.12s, color 0.12s;
+        padding: 9px 16px; font-size: 13px; font-weight: 600;
+        border-radius: 6px; border: 1px solid transparent;
+        cursor: pointer; font-family: inherit;
+        transition: background .12s, border-color .12s, color .12s;
       }
-
-      .btn-primary {
-        background: var(--primary);
-        color: #fff;
-      }
-
-      .btn-primary:hover {
-        background: var(--primary-dark);
-      }
-
       .btn-ghost {
-        background: #fff;
-        color: var(--text);
-        border-color: var(--border-strong);
+        background: #fff; color: var(--text); border-color: var(--border-strong);
       }
-
-      .btn-ghost:hover {
-        background: #f1f5f9;
-      }
+      .btn-ghost:hover { background: #f1f5f9; }
 
       /* Result panel */
-      .result {
-        position: sticky;
-        top: 24px;
-      }
-
+      .result { position: sticky; top: 24px; }
       .result-header {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        margin-bottom: 12px;
+        display: flex; align-items: baseline;
+        justify-content: space-between; margin-bottom: 12px;
       }
-
-      .result-header h2 {
-        margin: 0;
-      }
-
-      .score {
-        font-size: 13px;
-        color: var(--text-muted);
-        font-variant-numeric: tabular-nums;
-      }
+      .result-header h2 { margin: 0; }
+      .score { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
       .risk-badge {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 14px 16px;
-        border-radius: 8px;
-        border: 1px solid;
-        margin-bottom: 16px;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 14px 16px; border-radius: 8px; border: 1px solid; margin-bottom: 16px;
       }
+      .risk-badge .level { font-size: 18px; font-weight: 700; letter-spacing: .02em; }
+      .risk-badge .total { font-size: 13px; font-weight: 500; opacity: .85; }
 
-      .risk-badge .level {
-        font-size: 18px;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-      }
+      .risk-low    { background: var(--low-bg);      border-color: var(--low-border);      color: var(--low); }
+      .risk-moderate{ background: var(--moderate-bg); border-color: var(--moderate-border); color: var(--moderate); }
+      .risk-high   { background: var(--high-bg);     border-color: var(--high-border);     color: var(--high); }
 
-      .risk-badge .total {
-        font-size: 13px;
-        font-weight: 500;
-        opacity: 0.85;
+      /* BRONJ badge */
+      .bronj-badge {
+        display: flex; align-items: flex-start; gap: 10px;
+        padding: 10px 12px; border-radius: 8px; border: 1px solid;
+        margin-bottom: 16px; font-size: 13px;
       }
+      .bronj-badge.hidden { display: none; }
+      .bronj-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+      .bronj-body { display: flex; flex-direction: column; gap: 3px; }
+      .bronj-title { font-weight: 700; font-size: 13px; }
+      .bronj-detail { font-size: 12px; opacity: .85; }
 
-      .risk-low {
-        background: var(--low-bg);
-        border-color: var(--low-border);
-        color: var(--low);
-      }
-      .risk-moderate {
-        background: var(--moderate-bg);
-        border-color: var(--moderate-border);
-        color: var(--moderate);
-      }
-      .risk-high {
-        background: var(--high-bg);
-        border-color: var(--high-border);
-        color: var(--high);
-      }
+      .bronj-iv   { background: var(--bronj-iv-bg);   border-color: var(--bronj-iv-border);   color: var(--bronj-iv); }
+      .bronj-oral { background: var(--bronj-oral-bg); border-color: var(--bronj-oral-border); color: var(--bronj-oral); }
 
       .section-label {
-        font-size: 11px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: var(--text-muted);
-        margin: 0 0 8px;
+        font-size: 11px; font-weight: 600; text-transform: uppercase;
+        letter-spacing: .06em; color: var(--text-muted); margin: 0 0 8px;
       }
 
       .factor-list {
-        list-style: none;
-        margin: 0 0 16px;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
+        list-style: none; margin: 0 0 16px; padding: 0;
+        display: flex; flex-direction: column; gap: 6px;
       }
-
       .factor-list li {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 7px 10px;
-        background: #f8fafc;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        font-size: 13px;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 7px 10px; background: #f8fafc;
+        border: 1px solid var(--border); border-radius: 6px; font-size: 13px;
       }
-
       .factor-list .pts {
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--text-muted);
-        font-variant-numeric: tabular-nums;
+        font-size: 12px; font-weight: 600; color: var(--text-muted);
+        font-variant-numeric: tabular-nums; flex-shrink: 0; margin-left: 8px;
       }
-
-      .factor-list .pts.add {
-        color: var(--high);
-      }
+      .factor-list .pts.add { color: var(--high); }
 
       .empty {
-        font-size: 13px;
-        color: var(--text-muted);
-        font-style: italic;
-        padding: 6px 0 12px;
+        font-size: 13px; color: var(--text-muted);
+        font-style: italic; padding: 6px 0 12px;
       }
 
       .action-banner {
-        padding: 10px 12px;
-        border-radius: 6px;
-        background: #f1f5f9;
-        border-left: 3px solid var(--primary);
-        font-size: 13px;
-        margin-bottom: 16px;
+        padding: 10px 12px; border-radius: 6px;
+        background: #f1f5f9; border-left: 3px solid var(--primary);
+        font-size: 13px; margin-bottom: 16px;
       }
-
-      .action-banner strong {
-        font-weight: 600;
-      }
+      .action-banner strong { font-weight: 600; }
 
       .checklist {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
+        list-style: none; margin: 0; padding: 0;
+        display: flex; flex-direction: column; gap: 6px;
       }
-
       .checklist li {
-        display: flex;
-        align-items: flex-start;
-        gap: 8px;
-        font-size: 13px;
-        padding: 6px 0;
+        display: flex; align-items: flex-start; gap: 8px;
+        font-size: 13px; padding: 6px 0;
         border-bottom: 1px dashed var(--border);
       }
-
-      .checklist li:last-child {
-        border-bottom: none;
-      }
-
+      .checklist li:last-child { border-bottom: none; }
       .checklist .dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--primary);
-        margin-top: 7px;
-        flex-shrink: 0;
+        width: 6px; height: 6px; border-radius: 50%;
+        background: var(--primary); margin-top: 7px; flex-shrink: 0;
       }
+      .checklist .dot.bronj { background: var(--bronj-iv); }
 
       .footer-note {
-        font-size: 11px;
-        color: var(--text-muted);
-        margin-top: 24px;
-        text-align: center;
-        line-height: 1.6;
+        font-size: 11px; color: var(--text-muted);
+        margin-top: 24px; text-align: center; line-height: 1.6;
       }
     </style>
   </head>
@@ -496,6 +251,7 @@
 
       <div class="layout">
         <div class="form-column">
+
           <!-- Basic Info -->
           <section class="card">
             <h2 data-i18n="section_basic"></h2>
@@ -572,12 +328,21 @@
               <span class="total" id="risk-total"></span>
             </div>
 
+            <!-- BRONJ alert -->
+            <div class="bronj-badge hidden" id="bronj-badge">
+              <span class="bronj-icon">⚠</span>
+              <div class="bronj-body">
+                <span class="bronj-title" id="bronj-title"></span>
+                <span class="bronj-detail" id="bronj-detail"></span>
+              </div>
+            </div>
+
             <p class="section-label" data-i18n="label_factors"></p>
             <ul class="factor-list" id="factor-list"></ul>
             <p class="empty" id="factor-empty" data-i18n="empty_factors" style="display:none;"></p>
 
             <p class="section-label" data-i18n="label_action"></p>
-            <div class="action-banner" id="action-banner">
+            <div class="action-banner">
               <strong id="action-title"></strong>
               <div id="action-detail"></div>
             </div>
@@ -592,7 +357,9 @@
     </div>
 
     <script>
-      // --- i18n -----------------------------------------------------------
+      // ================================================================
+      // i18n
+      // ================================================================
       const I18N = {
         en: {
           title: 'Surgical Risk Assessment Tool',
@@ -614,7 +381,7 @@
           ph_age: 'e.g. 58',
           ph_sbp: 'e.g. 135',
           ph_hr: 'e.g. 78',
-          ph_meds: "List patient's current medications (one per line or comma-separated)",
+          ph_meds: "List medications (one per line or comma-separated). BP drugs, bisphosphonates, anticoagulants, etc.",
           opt_select: 'Select…',
           opt_select_procedure: 'Select procedure…',
           sex_male: 'Male',
@@ -625,79 +392,102 @@
           proc_implant: 'Dental implant',
           proc_bone_graft: 'Bone graft',
           btn_reset: 'Reset',
+          btn_download: 'Download HTML',
           score_label: 'Score',
           point_singular: 'point',
           point_plural: 'points',
           empty_factors: 'No significant risk factors detected.',
           note_label: 'note',
-          footer:
-            'For clinical decision support only. Final judgment rests with the attending clinician. Always confirm findings with patient history, examination, and current guidelines.',
+          chip_group_general: 'Common medications',
+          chip_group_bp: 'Bisphosphonates',
+          footer: 'For clinical decision support only. Final judgment rests with the attending clinician. Always confirm findings with patient history, examination, and current guidelines.',
           conditions: {
-            htn: 'Hypertension (HTN)',
-            dm: 'Diabetes (DM)',
-            cvd: 'Cardiovascular disease',
-            stroke: 'Stroke / TIA history',
-            liver: 'Liver disease',
-            kidney: 'Kidney disease',
-            pulmonary: 'Pulmonary disease',
-            bleeding: 'Bleeding disorder',
-            cancer: 'Active cancer',
-            pregnancy: 'Pregnancy',
+            htn:         'Hypertension (HTN)',
+            dm:          'Diabetes (DM)',
+            cvd:         'Cardiovascular disease',
+            stroke:      'Stroke / TIA history',
+            liver:       'Liver disease',
+            kidney:      'Kidney disease',
+            pulmonary:   'Pulmonary disease',
+            bleeding:    'Bleeding disorder',
+            cancer:      'Active cancer',
+            pregnancy:   'Pregnancy',
+            osteoporosis:'Osteoporosis',
+            dialysis:    'Dialysis (renal replacement)',
           },
           chips: {
-            aspirin: 'Aspirin',
-            clopidogrel: 'Clopidogrel',
-            warfarin: 'Warfarin',
-            noac: 'NOAC',
-            steroid: 'Steroid',
+            aspirin:         'Aspirin',
+            clopidogrel:     'Clopidogrel',
+            warfarin:        'Warfarin',
+            noac:            'NOAC',
+            steroid:         'Steroid',
+            bp_oral:         'Oral BP (Fosamax/Actonel…)',
+            bp_iv:           'IV BP (Zometa/Aredia…)',
           },
           factors: {
-            anticoagulant: 'Anticoagulant therapy',
-            antiplatelet: 'Antiplatelet therapy',
-            sbp: (v) => `SBP elevated (${v} mmHg)`,
-            dm: 'Diabetes mellitus',
-            major: (proc) => `Major surgery (${proc})`,
-            implant: 'Implant',
-            bone_graft: 'Bone graft',
+            anticoagulant:   'Anticoagulant therapy',
+            antiplatelet:    'Antiplatelet therapy',
+            sbp:      (v)   => `SBP elevated (${v} mmHg)`,
+            dm:              'Diabetes mellitus',
+            major:    (p)   => `Major surgery (${p})`,
+            implant:         'Implant',
+            bone_graft:      'Bone graft',
+            bp_iv:           'IV bisphosphonate use',
+            bp_oral:         'Oral bisphosphonate use',
           },
           contextual: {
-            bleeding: 'Bleeding disorder noted',
-            liver: 'Liver disease noted',
-            kidney: 'Kidney disease noted',
-            pregnancy: 'Pregnancy noted',
-            steroid: 'Long-term steroid use',
+            bleeding:     'Bleeding disorder noted',
+            liver:        'Liver disease noted',
+            kidney:       'Kidney disease noted',
+            pregnancy:    'Pregnancy noted',
+            steroid:      'Long-term steroid use',
+            osteoporosis: 'Osteoporosis noted',
+            dialysis:     'On renal dialysis',
+          },
+          bronj: {
+            iv_title:    'HIGH BRONJ Risk — IV Bisphosphonate',
+            iv_detail:   'IV bisphosphonates (zoledronate, pamidronate) carry the highest risk of MRONJ. Invasive oral surgery should be carefully reconsidered.',
+            oral_title:  'MODERATE BRONJ Risk — Oral Bisphosphonate',
+            oral_detail: 'Oral bisphosphonates (alendronate, risedronate, etc.) carry a lower but real MRONJ risk, especially with >3 years of use or concurrent steroid therapy.',
           },
           rec: {
-            low_title: 'Proceed',
-            low_detail: 'Standard pre-operative protocol with routine monitoring.',
-            mod_title: 'Proceed with caution',
-            mod_detail:
-              'Optimize modifiable risk factors before surgery. Consider physician consultation.',
-            high_title: 'Delay or consult specialist',
-            high_detail:
-              'Defer elective procedure. Obtain medical clearance and stabilize underlying conditions.',
+            low_title:   'Proceed',
+            low_detail:  'Standard pre-operative protocol with routine monitoring.',
+            mod_title:   'Proceed with caution',
+            mod_detail:  'Optimize modifiable risk factors before surgery. Consider physician consultation.',
+            high_title:  'Delay or consult specialist',
+            high_detail: 'Defer elective procedure. Obtain medical clearance and stabilize underlying conditions.',
           },
           checklist: {
-            consent: 'Confirm informed consent and review allergies',
-            npo: 'Verify NPO status and current vital signs',
-            anticoag:
-              'Review anticoagulation: check INR (warfarin) or last NOAC dose; coordinate with prescriber regarding bridging or hold timing',
-            hemostasis:
-              'Prepare local hemostatic agents (gelfoam, surgicel, tranexamic acid rinse)',
-            antiplt:
-              'Continue antiplatelet therapy unless prescriber directs otherwise; ensure local hemostasis ready',
-            steroid: 'Assess need for stress-dose steroid coverage',
-            sbp: 'Recheck blood pressure; defer if SBP remains > 180 mmHg',
-            dm: 'Check fasting blood glucose; target < 200 mg/dL pre-op',
-            cvd: 'Cardiology / neurology clearance recommended',
-            organ: 'Review recent labs (LFT / renal panel) and adjust dosing',
-            bleeding: 'Order CBC and coagulation panel; hematology consult if abnormal',
-            pregnancy: 'Confirm trimester; second trimester preferred for elective work',
+            consent:       'Confirm informed consent and review allergies',
+            npo:           'Verify NPO status and current vital signs',
+            anticoag:      'Review anticoagulation: check INR (warfarin) or last NOAC dose; coordinate with prescriber regarding bridging or hold timing',
+            hemostasis:    'Prepare local hemostatic agents (gelfoam, surgicel, tranexamic acid rinse)',
+            antiplt:       'Continue antiplatelet therapy unless prescriber directs otherwise; ensure local hemostasis ready',
+            steroid:       'Assess need for stress-dose steroid coverage',
+            sbp:           'Recheck blood pressure; defer if SBP remains > 180 mmHg',
+            dm:            'Check fasting blood glucose; target < 200 mg/dL pre-op',
+            cvd:           'Cardiology / neurology clearance recommended',
+            organ:         'Review recent labs (LFT / renal panel) and adjust dosing',
+            bleeding:      'Order CBC and coagulation panel; hematology consult if abnormal',
+            pregnancy:     'Confirm trimester; second trimester preferred for elective work',
             major_imaging: 'Review imaging (CBCT/PA) and surgical guide if applicable',
-            major_meds: 'Plan post-operative antibiotic and analgesic regimen',
-            high_doc: 'Document medical consultation note in chart before scheduling',
+            major_meds:    'Plan post-operative antibiotic and analgesic regimen',
+            high_doc:      'Document medical consultation note in chart before scheduling',
+            osteoporosis:  'Note osteoporosis; bisphosphonate status must be confirmed if not already assessed',
+            dialysis:      'Confirm dialysis schedule; plan procedure on non-dialysis day when possible. Check bleeding time, platelet function, and electrolytes. Coordinate with nephrologist',
+            bp_oral_1:     'Confirm bisphosphonate name, dose, and duration of use',
+            bp_oral_2:     'If < 3 years and no steroids: proceed with local precautions (primary closure, avoid periosteal stripping)',
+            bp_oral_3:     'If ≥ 3 years or concurrent steroid use: discuss drug holiday (2 months off) with prescribing physician before invasive procedure',
+            bp_oral_4:     'Minimize mucosal trauma; ensure tight primary closure; prescribe chlorhexidine rinse post-op',
+            bp_iv_1:       'IV bisphosphonate use is a relative contraindication for invasive oral surgery',
+            bp_iv_2:       'Obtain oncology or internal medicine clearance before proceeding',
+            bp_iv_3:       'Consider CTX serum test as baseline (though not universally validated)',
+            bp_iv_4:       'If surgery is unavoidable: atraumatic technique, primary closure, perioperative CHX rinse, and close follow-up at 2 and 6 weeks',
+            bp_iv_5:       'Inform patient of MRONJ risk; document in chart',
           },
         },
+
         ko: {
           title: '수술 위험도 평가 도구',
           subtitle: '치과 및 구강외과 시술을 위한 술전 위험도 평가',
@@ -718,7 +508,7 @@
           ph_age: '예: 58',
           ph_sbp: '예: 135',
           ph_hr: '예: 78',
-          ph_meds: '환자가 복용 중인 약물을 입력하세요 (한 줄에 하나 또는 쉼표로 구분)',
+          ph_meds: '복용 약물을 입력하세요 (한 줄에 하나 또는 쉼표 구분). 비스포스포네이트·항응고제 등 포함',
           opt_select: '선택…',
           opt_select_procedure: '시술 선택…',
           sex_male: '남성',
@@ -729,109 +519,189 @@
           proc_implant: '임플란트',
           proc_bone_graft: '골이식',
           btn_reset: '초기화',
+          btn_download: 'HTML 다운로드',
           score_label: '점수',
           point_singular: '점',
           point_plural: '점',
           empty_factors: '확인된 주요 위험 인자가 없습니다.',
           note_label: '참고',
-          footer:
-            '본 도구는 임상 의사결정 보조용입니다. 최종 판단은 담당 의료진에게 있으며, 환자 병력·진찰·최신 가이드라인을 함께 확인하시기 바랍니다.',
+          chip_group_general: '주요 약물',
+          chip_group_bp: '비스포스포네이트',
+          footer: '본 도구는 임상 의사결정 보조용입니다. 최종 판단은 담당 의료진에게 있으며, 환자 병력·진찰·최신 가이드라인을 함께 확인하시기 바랍니다.',
           conditions: {
-            htn: '고혈압 (HTN)',
-            dm: '당뇨 (DM)',
-            cvd: '심혈관 질환',
-            stroke: '뇌졸중 / TIA 병력',
-            liver: '간 질환',
-            kidney: '신장 질환',
-            pulmonary: '호흡기 질환',
-            bleeding: '출혈성 질환',
-            cancer: '활동성 암',
-            pregnancy: '임신',
+            htn:         '고혈압 (HTN)',
+            dm:          '당뇨 (DM)',
+            cvd:         '심혈관 질환',
+            stroke:      '뇌졸중 / TIA 병력',
+            liver:       '간 질환',
+            kidney:      '신장 질환',
+            pulmonary:   '호흡기 질환',
+            bleeding:    '출혈성 질환',
+            cancer:      '활동성 암',
+            pregnancy:   '임신',
+            osteoporosis:'골다공증',
+            dialysis:    '투석 (신대체요법)',
           },
           chips: {
-            aspirin: '아스피린',
+            aspirin:     '아스피린',
             clopidogrel: '클로피도그렐',
-            warfarin: '와파린',
-            noac: 'NOAC',
-            steroid: '스테로이드',
+            warfarin:    '와파린',
+            noac:        'NOAC',
+            steroid:     '스테로이드',
+            bp_oral:     '경구 BP (포사맥스/악토넬…)',
+            bp_iv:       '주사 BP (졸레타/아레디아…)',
           },
           factors: {
             anticoagulant: '항응고제 복용',
-            antiplatelet: '항혈소판제 복용',
-            sbp: (v) => `수축기 혈압 상승 (${v} mmHg)`,
-            dm: '당뇨병',
-            major: (proc) => `주요 수술 (${proc})`,
-            implant: '임플란트',
-            bone_graft: '골이식',
+            antiplatelet:  '항혈소판제 복용',
+            sbp:    (v)   => `수축기 혈압 상승 (${v} mmHg)`,
+            dm:            '당뇨병',
+            major:  (p)   => `주요 수술 (${p})`,
+            implant:       '임플란트',
+            bone_graft:    '골이식',
+            bp_iv:         '주사형 비스포스포네이트 사용',
+            bp_oral:       '경구형 비스포스포네이트 사용',
           },
           contextual: {
-            bleeding: '출혈성 질환 보유',
-            liver: '간 질환 보유',
-            kidney: '신장 질환 보유',
-            pregnancy: '임신 상태',
-            steroid: '장기간 스테로이드 사용',
+            bleeding:     '출혈성 질환 보유',
+            liver:        '간 질환 보유',
+            kidney:       '신장 질환 보유',
+            pregnancy:    '임신 상태',
+            steroid:      '장기간 스테로이드 사용',
+            osteoporosis: '골다공증 보유',
+            dialysis:     '투석 중',
+          },
+          bronj: {
+            iv_title:    'BRONJ(MRONJ) 고위험 — 주사형 비스포스포네이트',
+            iv_detail:   '졸레드론산(졸레타), 파미드론산(아레디아) 등 정맥 투여 약제는 MRONJ 위험이 가장 높습니다. 침습적 구강 시술을 신중히 재검토하세요.',
+            oral_title:  'BRONJ(MRONJ) 중등도 위험 — 경구 비스포스포네이트',
+            oral_detail: '알렌드로네이트(포사맥스), 리세드로네이트(악토넬) 등은 상대적으로 낮지만 실질적인 MRONJ 위험이 있으며, 3년 이상 복용 시 또는 스테로이드 병용 시 위험 증가합니다.',
           },
           rec: {
-            low_title: '진행 가능',
-            low_detail: '표준 술전 프로토콜에 따라 정기 모니터링하며 진행하세요.',
-            mod_title: '주의하여 진행',
-            mod_detail:
-              '수술 전 조절 가능한 위험 인자를 최적화하세요. 주치의 상담을 권장합니다.',
-            high_title: '연기 또는 전문의 상담',
-            high_detail:
-              '선택적 시술은 연기하세요. 의료적 승인을 받고 기저 질환을 안정화한 후 진행하세요.',
+            low_title:   '진행 가능',
+            low_detail:  '표준 술전 프로토콜에 따라 정기 모니터링하며 진행하세요.',
+            mod_title:   '주의하여 진행',
+            mod_detail:  '수술 전 조절 가능한 위험 인자를 최적화하세요. 주치의 상담을 권장합니다.',
+            high_title:  '연기 또는 전문의 상담',
+            high_detail: '선택적 시술은 연기하세요. 의료적 승인을 받고 기저 질환을 안정화한 후 진행하세요.',
           },
           checklist: {
-            consent: '동의서 확인 및 알레르기 병력 검토',
-            npo: '금식 상태와 현재 활력징후 확인',
-            anticoag:
-              '항응고 상태 확인: INR (와파린) 또는 마지막 NOAC 복용 시점 확인, 처방의와 중단/브릿징 협의',
-            hemostasis:
-              '국소 지혈제 준비 (Gelfoam, Surgicel, 트라넥삼산 가글)',
-            antiplt:
-              '처방의 지시가 없는 한 항혈소판제 유지, 국소 지혈 준비 완료 확인',
-            steroid: '스테로이드 스트레스 용량 보충 필요 여부 평가',
-            sbp: '혈압 재측정, SBP 180 mmHg 초과 지속 시 시술 연기',
-            dm: '공복 혈당 확인, 술전 200 mg/dL 미만 목표',
-            cvd: '심장내과 / 신경과 협진 권장',
-            organ: '최근 검사 결과 (간기능/신기능) 확인 및 약물 용량 조정',
-            bleeding: 'CBC, 응고 검사 시행, 이상 시 혈액내과 협진',
-            pregnancy: '임신 주수 확인, 선택적 시술은 2분기 권장',
+            consent:       '동의서 확인 및 알레르기 병력 검토',
+            npo:           '금식 상태와 현재 활력징후 확인',
+            anticoag:      '항응고 상태 확인: INR(와파린) 또는 마지막 NOAC 복용 시점, 처방의와 중단/브릿징 협의',
+            hemostasis:    '국소 지혈제 준비 (Gelfoam, Surgicel, 트라넥삼산 가글)',
+            antiplt:       '처방의 지시 없는 한 항혈소판제 유지, 국소 지혈 준비 완료 확인',
+            steroid:       '스테로이드 스트레스 용량 보충 필요 여부 평가',
+            sbp:           '혈압 재측정, SBP 180 mmHg 초과 지속 시 시술 연기',
+            dm:            '공복 혈당 확인, 술전 200 mg/dL 미만 목표',
+            cvd:           '심장내과 / 신경과 협진 권장',
+            organ:         '최근 검사 결과 (간기능/신기능) 확인 및 약물 용량 조정',
+            bleeding:      'CBC, 응고 검사 시행, 이상 시 혈액내과 협진',
+            pregnancy:     '임신 주수 확인, 선택적 시술은 2분기 권장',
             major_imaging: '영상 (CBCT/PA) 및 수술 가이드 검토',
-            major_meds: '술후 항생제 및 진통제 계획 수립',
-            high_doc: '시술 일정 확정 전 의료 자문 기록 차트에 기재',
+            major_meds:    '술후 항생제 및 진통제 계획 수립',
+            high_doc:      '시술 일정 확정 전 의료 자문 기록 차트에 기재',
+            osteoporosis:  '골다공증 확인; 아직 미평가 시 비스포스포네이트 복용 여부 반드시 확인',
+            dialysis:      '투석 일정 확인, 가능한 비투석일에 시술 계획. 출혈 시간·혈소판 기능·전해질 검사. 신장내과와 협의',
+            bp_oral_1:     '비스포스포네이트 약물명, 용량, 복용 기간 확인',
+            bp_oral_2:     '3년 미만 복용 & 스테로이드 비병용: 국소 주의하여 진행 (1차 봉합, 골막 박리 최소화)',
+            bp_oral_3:     '3년 이상 복용 또는 스테로이드 병용: 침습적 시술 전 처방의와 2개월 휴약기 협의',
+            bp_oral_4:     '점막 손상 최소화, 1차 봉합 철저, 술후 클로르헥시딘 가글 처방',
+            bp_iv_1:       '정맥 주사형 비스포스포네이트는 침습적 구강 시술의 상대적 금기',
+            bp_iv_2:       '시술 전 종양내과 또는 내과 협진 필수',
+            bp_iv_3:       'CTX 혈청 검사 기저치 확인 고려 (표준화 검증은 제한적)',
+            bp_iv_4:       '불가피한 경우: 비외상 술식, 1차 봉합, 술전후 클로르헥시딘 가글, 술후 2주·6주 추적 관찰',
+            bp_iv_5:       '환자에게 MRONJ 위험 설명 후 차트에 기재',
           },
         },
       };
 
-      // --- Config ---------------------------------------------------------
+      // ================================================================
+      // Config
+      // ================================================================
       const CONDITION_IDS = [
-        'htn', 'dm', 'cvd', 'stroke', 'liver',
-        'kidney', 'pulmonary', 'bleeding', 'cancer', 'pregnancy',
+        'htn','dm','cvd','stroke','liver',
+        'kidney','pulmonary','bleeding','cancer','pregnancy',
+        'osteoporosis','dialysis',
       ];
 
+      // chips: id, drugClass, chipClass (for color)
       const MED_CHIPS = [
-        { id: 'aspirin', class: 'antiplatelet' },
-        { id: 'clopidogrel', class: 'antiplatelet' },
-        { id: 'warfarin', class: 'anticoagulant' },
-        { id: 'noac', class: 'anticoagulant' },
-        { id: 'steroid', class: 'steroid' },
+        { id:'aspirin',     drugClass:'antiplatelet',  chipClass:'',             group:'general' },
+        { id:'clopidogrel', drugClass:'antiplatelet',  chipClass:'',             group:'general' },
+        { id:'warfarin',    drugClass:'anticoagulant', chipClass:'',             group:'general' },
+        { id:'noac',        drugClass:'anticoagulant', chipClass:'',             group:'general' },
+        { id:'steroid',     drugClass:'steroid',       chipClass:'',             group:'general' },
+        { id:'bp_oral',     drugClass:'bp_oral',       chipClass:'chip-bronj-oral', group:'bp' },
+        { id:'bp_iv',       drugClass:'bp_iv',         chipClass:'chip-bronj-iv',   group:'bp' },
       ];
 
-      const MAJOR_PROCEDURES = ['implant', 'bone_graft'];
+      const MAJOR_PROCEDURES = ['implant','bone_graft'];
 
-      // --- State ----------------------------------------------------------
+      // ================================================================
+      // Drug patterns
+      // ================================================================
+      const DRUG_PATTERNS = {
+        anticoagulant: [
+          /warfarin/i,/coumadin/i,/apixaban/i,/eliquis/i,
+          /rivaroxaban/i,/xarelto/i,/dabigatran/i,/pradaxa/i,
+          /edoxaban/i,/heparin/i,/enoxaparin/i,/\bnoac\b/i,/\bdoac\b/i,
+          /와파린/,/아픽사반/,/엘리퀴스/,/리바록사반/,/자렐토/,
+          /다비가트란/,/프라닥사/,/헤파린/,/항응고/,
+        ],
+        antiplatelet: [
+          /aspirin/i,/\basa\b/i,/clopidogrel/i,/plavix/i,
+          /ticagrelor/i,/brilinta/i,/prasugrel/i,
+          /아스피린/,/클로피도그렐/,/플라빅스/,/티카그렐러/,/프라수그렐/,/항혈소판/,
+        ],
+        steroid: [
+          /prednisone/i,/prednisolone/i,/methylprednisolone/i,
+          /dexamethasone/i,/hydrocortisone/i,/\bsteroid/i,
+          /프레드니솔론/,/프레드니손/,/덱사메타손/,/하이드로코르티손/,/스테로이드/,
+        ],
+        // Oral bisphosphonates
+        bp_oral: [
+          /alendronate/i,/fosamax/i,/binosto/i,
+          /risedronate/i,/actonel/i,/atelvia/i,
+          /ibandronate/i,/boniva/i,/\bbonviva\b/i,
+          /etidronate/i,/didronel/i,
+          /clodronate/i,/clodronat/i,
+          /tiludronate/i,/skelid/i,
+          /포사맥스/,/알렌드로네이트/,/악토넬/,/리세드로네이트/,
+          /보니바/,/이반드로네이트/,/에티드로네이트/,/클로드로네이트/,
+          /비스포스포네이트.*경구/,/경구.*비스포스포네이트/,
+          /골다공증.*포사/,/비포스/,
+        ],
+        // IV / injectable bisphosphonates  (+ denosumab — same MRONJ mechanism)
+        bp_iv: [
+          /zoledronate/i,/zoledronic/i,/zometa/i,/reclast/i,
+          /pamidronate/i,/aredia/i,
+          /ibandronate.*iv/i,/iv.*ibandronate/i,
+          /ibandronate.*inject/i,/inject.*ibandronate/i,
+          /\bbonivar\b/i,
+          /clodronate.*inject/i,/inject.*clodronate/i,
+          /denosumab/i,/prolia/i,/xgeva/i,
+          /졸레드론산/,/졸레타/,/리클라스트/,
+          /파미드론산/,/아레디아/,
+          /데노수맙/,/프롤리아/,/엑스지바/,
+          /비스포스포네이트.*주사/,/주사.*비스포스포네이트/,
+          /정맥.*비스포스포네이트/,/비스포스포네이트.*정맥/,
+        ],
+      };
+
+      // ================================================================
+      // State
+      // ================================================================
       const state = {
         conditions: new Set(),
         chips: new Set(),
         lang: localStorage.getItem('sra_lang') || 'en',
       };
+      function t() { return I18N[state.lang]; }
 
-      function t() {
-        return I18N[state.lang];
-      }
-
-      // --- Build initial controls (once) ---------------------------------
+      // ================================================================
+      // Build controls (once)
+      // ================================================================
       const conditionsEl = document.getElementById('conditions');
       CONDITION_IDS.forEach((id) => {
         const wrapper = document.createElement('label');
@@ -844,198 +714,228 @@
         wrapper.appendChild(input);
         wrapper.appendChild(span);
         input.addEventListener('change', () => {
-          if (input.checked) {
-            state.conditions.add(id);
-            wrapper.classList.add('checked');
-          } else {
-            state.conditions.delete(id);
-            wrapper.classList.remove('checked');
-          }
+          if (input.checked) { state.conditions.add(id); wrapper.classList.add('checked'); }
+          else               { state.conditions.delete(id); wrapper.classList.remove('checked'); }
           recompute();
         });
         conditionsEl.appendChild(wrapper);
       });
 
       const chipsEl = document.getElementById('med-chips');
-      MED_CHIPS.forEach((m) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'chip';
-        btn.dataset.id = m.id;
-        btn.dataset.chipId = m.id;
-        btn.addEventListener('click', () => {
-          if (state.chips.has(m.id)) {
-            state.chips.delete(m.id);
-            btn.classList.remove('active');
-          } else {
-            state.chips.add(m.id);
-            btn.classList.add('active');
+
+      function buildChips() {
+        chipsEl.innerHTML = '';
+        const lang = t();
+        let lastGroup = null;
+        MED_CHIPS.forEach((m) => {
+          if (m.group !== lastGroup) {
+            const lbl = document.createElement('span');
+            lbl.className = 'chip-group-label';
+            lbl.setAttribute('data-chip-group', m.group);
+            chipsEl.appendChild(lbl);
+            lastGroup = m.group;
           }
-          recompute();
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip' + (m.chipClass ? ' ' + m.chipClass : '');
+          btn.dataset.chipId = m.id;
+          btn.textContent = lang.chips[m.id] || m.id;
+          if (state.chips.has(m.id)) btn.classList.add('active');
+          btn.addEventListener('click', () => {
+            if (state.chips.has(m.id)) {
+              state.chips.delete(m.id); btn.classList.remove('active');
+            } else {
+              state.chips.add(m.id); btn.classList.add('active');
+            }
+            recompute();
+          });
+          chipsEl.appendChild(btn);
         });
-        chipsEl.appendChild(btn);
-      });
+        updateChipGroupLabels();
+      }
 
-      // --- Drug detection -------------------------------------------------
-      const DRUG_PATTERNS = {
-        anticoagulant: [
-          /warfarin/i, /coumadin/i, /apixaban/i, /eliquis/i,
-          /rivaroxaban/i, /xarelto/i, /dabigatran/i, /pradaxa/i,
-          /edoxaban/i, /heparin/i, /enoxaparin/i, /noac/i, /doac/i,
-          /와파린/, /아픽사반/, /엘리퀴스/, /리바록사반/, /자렐토/,
-          /다비가트란/, /프라닥사/, /헤파린/, /항응고/,
-        ],
-        antiplatelet: [
-          /aspirin/i, /asa\b/i, /clopidogrel/i, /plavix/i,
-          /ticagrelor/i, /brilinta/i, /prasugrel/i,
-          /아스피린/, /클로피도그렐/, /플라빅스/, /티카그렐러/,
-          /프라수그렐/, /항혈소판/,
-        ],
-        steroid: [
-          /prednisone/i, /prednisolone/i, /methylprednisolone/i,
-          /dexamethasone/i, /hydrocortisone/i, /steroid/i,
-          /프레드니솔론/, /프레드니손/, /덱사메타손/, /하이드로코르티손/,
-          /스테로이드/,
-        ],
-      };
+      function updateChipGroupLabels() {
+        const lang = t();
+        chipsEl.querySelectorAll('[data-chip-group]').forEach((lbl) => {
+          const g = lbl.getAttribute('data-chip-group');
+          lbl.textContent = lang['chip_group_' + g] || g;
+        });
+      }
 
+      // ================================================================
+      // Drug detection
+      // ================================================================
       function detectDrugClasses() {
         const text = document.getElementById('meds').value || '';
-        const found = { anticoagulant: false, antiplatelet: false, steroid: false };
-
+        const found = {
+          anticoagulant: false,
+          antiplatelet:  false,
+          steroid:       false,
+          bp_oral:       false,
+          bp_iv:         false,
+        };
         for (const [cls, patterns] of Object.entries(DRUG_PATTERNS)) {
           if (patterns.some((p) => p.test(text))) found[cls] = true;
         }
-
+        // chip overrides
         state.chips.forEach((id) => {
           const chip = MED_CHIPS.find((c) => c.id === id);
-          if (chip && found[chip.class] !== undefined) found[chip.class] = true;
+          if (chip && chip.drugClass in found) found[chip.drugClass] = true;
         });
-
         return found;
       }
 
-      // --- Risk calculation ----------------------------------------------
+      // ================================================================
+      // Risk calculation
+      // ================================================================
       function calculate() {
+        const lang = t();
         const factors = [];
         let score = 0;
-        const lang = t();
-
         const drugs = detectDrugClasses();
-        if (drugs.anticoagulant) {
-          factors.push({ label: lang.factors.anticoagulant, pts: 2 });
-          score += 2;
-        }
-        if (drugs.antiplatelet) {
-          factors.push({ label: lang.factors.antiplatelet, pts: 1 });
-          score += 1;
-        }
+
+        if (drugs.anticoagulant) { factors.push({ label: lang.factors.anticoagulant, pts: 2 }); score += 2; }
+        if (drugs.antiplatelet)  { factors.push({ label: lang.factors.antiplatelet,  pts: 1 }); score += 1; }
 
         const sbp = parseInt(document.getElementById('sbp').value, 10);
-        if (!Number.isNaN(sbp) && sbp > 160) {
-          factors.push({ label: lang.factors.sbp(sbp), pts: 2 });
-          score += 2;
+        if (!isNaN(sbp) && sbp > 160) {
+          factors.push({ label: lang.factors.sbp(sbp), pts: 2 }); score += 2;
         }
 
         if (state.conditions.has('dm')) {
-          factors.push({ label: lang.factors.dm, pts: 1 });
-          score += 1;
+          factors.push({ label: lang.factors.dm, pts: 1 }); score += 1;
         }
 
         const procedure = document.getElementById('procedure').value;
         if (MAJOR_PROCEDURES.includes(procedure)) {
-          const procName = procedure === 'implant'
-            ? lang.factors.implant
-            : lang.factors.bone_graft;
-          factors.push({ label: lang.factors.major(procName), pts: 2 });
-          score += 2;
+          const procName = procedure === 'implant' ? lang.factors.implant : lang.factors.bone_graft;
+          factors.push({ label: lang.factors.major(procName), pts: 2 }); score += 2;
         }
 
+        // Bisphosphonate scoring
+        let bronjLevel = 'none'; // 'none' | 'oral' | 'iv'
+        if (drugs.bp_iv) {
+          factors.push({ label: lang.factors.bp_iv, pts: 2 }); score += 2;
+          bronjLevel = 'iv';
+        } else if (drugs.bp_oral) {
+          factors.push({ label: lang.factors.bp_oral, pts: 1 }); score += 1;
+          bronjLevel = 'oral';
+        }
+
+        // Contextual notes (no score)
         const contextual = [];
-        if (state.conditions.has('bleeding')) contextual.push(lang.contextual.bleeding);
-        if (state.conditions.has('liver')) contextual.push(lang.contextual.liver);
-        if (state.conditions.has('kidney')) contextual.push(lang.contextual.kidney);
-        if (state.conditions.has('pregnancy')) contextual.push(lang.contextual.pregnancy);
-        if (drugs.steroid) contextual.push(lang.contextual.steroid);
+        if (state.conditions.has('bleeding'))     contextual.push(lang.contextual.bleeding);
+        if (state.conditions.has('liver'))        contextual.push(lang.contextual.liver);
+        if (state.conditions.has('kidney'))       contextual.push(lang.contextual.kidney);
+        if (state.conditions.has('pregnancy'))    contextual.push(lang.contextual.pregnancy);
+        if (drugs.steroid)                        contextual.push(lang.contextual.steroid);
+        if (state.conditions.has('osteoporosis')) contextual.push(lang.contextual.osteoporosis);
+        if (state.conditions.has('dialysis'))     contextual.push(lang.contextual.dialysis);
 
         let level = 'LOW';
         if (score >= 5) level = 'HIGH';
         else if (score >= 3) level = 'MODERATE';
 
-        return { score, level, factors, contextual, drugs, procedure };
+        return { score, level, factors, contextual, drugs, procedure, bronjLevel };
       }
 
-      // --- Recommendation -------------------------------------------------
+      // ================================================================
+      // Recommendation & checklist
+      // ================================================================
       function getRecommendation(level, ctx) {
-        const { drugs, procedure } = ctx;
+        const { drugs, procedure, bronjLevel } = ctx;
         const lang = t();
         const hasMajor = MAJOR_PROCEDURES.includes(procedure);
-        const rec = { title: '', detail: '', checklist: [] };
+        const rec = { title: '', detail: '', checklist: [], brjChecklist: [] };
 
-        if (level === 'LOW') {
-          rec.title = lang.rec.low_title;
-          rec.detail = lang.rec.low_detail;
-        } else if (level === 'MODERATE') {
-          rec.title = lang.rec.mod_title;
-          rec.detail = lang.rec.mod_detail;
-        } else {
-          rec.title = lang.rec.high_title;
-          rec.detail = lang.rec.high_detail;
-        }
+        if (level === 'LOW')           { rec.title = lang.rec.low_title;  rec.detail = lang.rec.low_detail; }
+        else if (level === 'MODERATE') { rec.title = lang.rec.mod_title;  rec.detail = lang.rec.mod_detail; }
+        else                           { rec.title = lang.rec.high_title; rec.detail = lang.rec.high_detail; }
 
         rec.checklist.push(lang.checklist.consent);
         rec.checklist.push(lang.checklist.npo);
-
         if (drugs.anticoagulant) {
           rec.checklist.push(lang.checklist.anticoag);
           rec.checklist.push(lang.checklist.hemostasis);
         }
         if (drugs.antiplatelet) rec.checklist.push(lang.checklist.antiplt);
-        if (drugs.steroid) rec.checklist.push(lang.checklist.steroid);
-
-        const sbp = parseInt(document.getElementById('sbp').value, 10);
-        if (!Number.isNaN(sbp) && sbp > 160) rec.checklist.push(lang.checklist.sbp);
-        if (state.conditions.has('dm')) rec.checklist.push(lang.checklist.dm);
-        if (state.conditions.has('cvd') || state.conditions.has('stroke')) {
+        if (drugs.steroid)      rec.checklist.push(lang.checklist.steroid);
+        if (!isNaN(parseInt(document.getElementById('sbp').value,10)) &&
+            parseInt(document.getElementById('sbp').value,10) > 160)
+          rec.checklist.push(lang.checklist.sbp);
+        if (state.conditions.has('dm'))         rec.checklist.push(lang.checklist.dm);
+        if (state.conditions.has('cvd') || state.conditions.has('stroke'))
           rec.checklist.push(lang.checklist.cvd);
-        }
-        if (state.conditions.has('liver') || state.conditions.has('kidney')) {
+        if (state.conditions.has('liver') || state.conditions.has('kidney'))
           rec.checklist.push(lang.checklist.organ);
-        }
-        if (state.conditions.has('bleeding')) rec.checklist.push(lang.checklist.bleeding);
-        if (state.conditions.has('pregnancy')) rec.checklist.push(lang.checklist.pregnancy);
+        if (state.conditions.has('bleeding'))     rec.checklist.push(lang.checklist.bleeding);
+        if (state.conditions.has('pregnancy'))    rec.checklist.push(lang.checklist.pregnancy);
+        if (state.conditions.has('osteoporosis') && bronjLevel === 'none')
+          rec.checklist.push(lang.checklist.osteoporosis);
+        if (state.conditions.has('dialysis'))     rec.checklist.push(lang.checklist.dialysis);
         if (hasMajor) {
           rec.checklist.push(lang.checklist.major_imaging);
           rec.checklist.push(lang.checklist.major_meds);
         }
         if (level === 'HIGH') rec.checklist.push(lang.checklist.high_doc);
 
+        // BRONJ-specific checklist (shown separately with different dot color)
+        if (bronjLevel === 'iv') {
+          rec.brjChecklist = [
+            lang.checklist.bp_iv_1, lang.checklist.bp_iv_2,
+            lang.checklist.bp_iv_3, lang.checklist.bp_iv_4,
+            lang.checklist.bp_iv_5,
+          ];
+        } else if (bronjLevel === 'oral') {
+          rec.brjChecklist = [
+            lang.checklist.bp_oral_1, lang.checklist.bp_oral_2,
+            lang.checklist.bp_oral_3, lang.checklist.bp_oral_4,
+          ];
+        }
+
         return rec;
       }
 
-      // --- DOM refs -------------------------------------------------------
-      const badgeEl = document.getElementById('risk-badge');
-      const levelEl = document.getElementById('risk-level');
-      const totalEl = document.getElementById('risk-total');
-      const scoreLine = document.getElementById('score-line');
-      const factorList = document.getElementById('factor-list');
+      // ================================================================
+      // Render result
+      // ================================================================
+      const badgeEl     = document.getElementById('risk-badge');
+      const levelEl     = document.getElementById('risk-level');
+      const totalEl     = document.getElementById('risk-total');
+      const scoreLineEl = document.getElementById('score-line');
+      const factorList  = document.getElementById('factor-list');
       const factorEmpty = document.getElementById('factor-empty');
       const actionTitle = document.getElementById('action-title');
-      const actionDetail = document.getElementById('action-detail');
+      const actionDetail= document.getElementById('action-detail');
       const checklistEl = document.getElementById('checklist');
+      const bronjBadge  = document.getElementById('bronj-badge');
+      const bronjTitle  = document.getElementById('bronj-title');
+      const bronjDetail = document.getElementById('bronj-detail');
 
       function recompute() {
         const lang = t();
-        const ctx = calculate();
-        const rec = getRecommendation(ctx.level, ctx);
+        const ctx  = calculate();
+        const rec  = getRecommendation(ctx.level, ctx);
 
-        badgeEl.classList.remove('risk-low', 'risk-moderate', 'risk-high');
+        // Overall risk badge
+        badgeEl.classList.remove('risk-low','risk-moderate','risk-high');
         badgeEl.classList.add('risk-' + ctx.level.toLowerCase());
-        levelEl.textContent = lang['level_' + ctx.level.toLowerCase()] || ctx.level;
-        const pointWord = ctx.score === 1 ? lang.point_singular : lang.point_plural;
-        totalEl.textContent = ctx.score + ' ' + pointWord;
-        scoreLine.textContent = lang.score_label + ': ' + ctx.score;
+        levelEl.textContent = ctx.level;
+        totalEl.textContent = ctx.score + ' ' + (ctx.score === 1 ? lang.point_singular : lang.point_plural);
+        scoreLineEl.textContent = lang.score_label + ': ' + ctx.score;
 
+        // BRONJ badge
+        bronjBadge.classList.remove('bronj-iv','bronj-oral');
+        if (ctx.bronjLevel === 'none') {
+          bronjBadge.classList.add('hidden');
+        } else {
+          bronjBadge.classList.remove('hidden');
+          bronjBadge.classList.add('bronj-' + ctx.bronjLevel);
+          bronjTitle.textContent  = lang.bronj[ctx.bronjLevel + '_title'];
+          bronjDetail.textContent = lang.bronj[ctx.bronjLevel + '_detail'];
+        }
+
+        // Factor list
         factorList.innerHTML = '';
         if (ctx.factors.length === 0 && ctx.contextual.length === 0) {
           factorEmpty.style.display = 'block';
@@ -1048,8 +948,7 @@
             const ptsSpan = document.createElement('span');
             ptsSpan.className = 'pts add';
             ptsSpan.textContent = '+' + f.pts;
-            li.appendChild(labelSpan);
-            li.appendChild(ptsSpan);
+            li.appendChild(labelSpan); li.appendChild(ptsSpan);
             factorList.appendChild(li);
           });
           ctx.contextual.forEach((label) => {
@@ -1059,29 +958,35 @@
             const ptsSpan = document.createElement('span');
             ptsSpan.className = 'pts';
             ptsSpan.textContent = lang.note_label;
-            li.appendChild(labelSpan);
-            li.appendChild(ptsSpan);
+            li.appendChild(labelSpan); li.appendChild(ptsSpan);
             factorList.appendChild(li);
           });
         }
 
-        actionTitle.textContent = rec.title;
+        // Action
+        actionTitle.textContent  = rec.title;
         actionDetail.textContent = rec.detail;
 
+        // Checklist (general + BRONJ)
         checklistEl.innerHTML = '';
-        rec.checklist.forEach((item) => {
+
+        const renderCheckItem = (text, isBronj) => {
           const li = document.createElement('li');
           const dot = document.createElement('span');
-          dot.className = 'dot';
+          dot.className = 'dot' + (isBronj ? ' bronj' : '');
           const span = document.createElement('span');
-          span.textContent = item;
-          li.appendChild(dot);
-          li.appendChild(span);
+          span.textContent = text;
+          li.appendChild(dot); li.appendChild(span);
           checklistEl.appendChild(li);
-        });
+        };
+
+        rec.checklist.forEach((item) => renderCheckItem(item, false));
+        rec.brjChecklist.forEach((item) => renderCheckItem(item, true));
       }
 
-      // --- Apply translations to static UI -------------------------------
+      // ================================================================
+      // Translation application
+      // ================================================================
       function applyTranslations() {
         const lang = t();
         document.documentElement.lang = state.lang === 'ko' ? 'ko' : 'en';
@@ -1095,18 +1000,13 @@
           const key = el.getAttribute('data-i18n-placeholder');
           if (lang[key] !== undefined) el.setAttribute('placeholder', lang[key]);
         });
-
-        // Conditions labels
         document.querySelectorAll('[data-cond-id]').forEach((el) => {
           const id = el.getAttribute('data-cond-id');
           el.textContent = lang.conditions[id] || id;
         });
 
-        // Chip labels
-        document.querySelectorAll('[data-chip-id]').forEach((el) => {
-          const id = el.getAttribute('data-chip-id');
-          el.textContent = lang.chips[id] || id;
-        });
+        // Rebuild chips with new labels
+        buildChips();
 
         // Lang switch active state
         document.querySelectorAll('#lang-switch button').forEach((btn) => {
@@ -1114,7 +1014,9 @@
         });
       }
 
-      // --- Language switch ------------------------------------------------
+      // ================================================================
+      // Event wiring
+      // ================================================================
       document.querySelectorAll('#lang-switch button').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.lang = btn.getAttribute('data-lang');
@@ -1124,15 +1026,14 @@
         });
       });
 
-      // --- Wire inputs ---------------------------------------------------
-      ['age', 'sex', 'sbp', 'hr', 'meds', 'procedure'].forEach((id) => {
+      ['age','sex','sbp','hr','meds','procedure'].forEach((id) => {
         const el = document.getElementById(id);
         el.addEventListener('input', recompute);
         el.addEventListener('change', recompute);
       });
 
       document.getElementById('reset-btn').addEventListener('click', () => {
-        ['age', 'sex', 'sbp', 'hr', 'meds', 'procedure'].forEach((id) => {
+        ['age','sex','sbp','hr','meds','procedure'].forEach((id) => {
           document.getElementById(id).value = '';
         });
         state.conditions.clear();
@@ -1142,13 +1043,13 @@
           const cb = el.querySelector('input');
           if (cb) cb.checked = false;
         });
-        document.querySelectorAll('#med-chips .chip').forEach((el) => {
-          el.classList.remove('active');
-        });
+        buildChips();
         recompute();
       });
 
-      // Initial render
+      // ================================================================
+      // Init
+      // ================================================================
       applyTranslations();
       recompute();
     </script>
